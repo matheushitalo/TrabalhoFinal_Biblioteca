@@ -1,0 +1,27 @@
+html {
+    font-size: 15px;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+.table td,
+.table th {
+    vertical-align: middle;
+}
+
+.field-validation-error {
+    font-size: 0.875rem;
+}
+
+.validation-summary-errors ul {
+    margin-bottom: 0;
+    padding-left: 1rem;
+}

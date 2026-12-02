@@ -1,0 +1,24 @@
+@model AutorFormViewModel
+@{
+    ViewData["Title"] = "Editar autor";
+}
+
+<h1 class="h3 mb-3">Editar autor</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-controller="Autores" asp-action="Edit" asp-route-id="@Model.Id" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <input type="hidden" asp-for="Id" />
+
+            <partial name="_Campos" model="Model" />
+
+            <button type="submit" class="btn btn-primary">Salvar alterações</button>
+            <a asp-action="Index" class="btn btn-link">Voltar</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

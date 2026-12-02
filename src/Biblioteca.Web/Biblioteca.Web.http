@@ -1,0 +1,77 @@
+@host = http://localhost:5080
+
+### ===================== AUTORES (entidade pai) =====================
+
+### Cadastrar autor (crie ao menos um antes de cadastrar livros)
+POST {{host}}/api/autores
+Content-Type: application/json
+
+{
+  "nome": "Machado de Assis",
+  "nacionalidade": "Brasileira",
+  "dataNascimento": "1839-06-21"
+}
+
+### Listar autores
+GET {{host}}/api/autores
+
+### ===================== LIVROS (entidade filha) =====================
+
+### Listar todos os livros (200 OK)
+GET {{host}}/api/livros
+
+### Buscar livro por Id (200 OK / 404 Not Found)
+GET {{host}}/api/livros/1
+
+### Buscar livro inexistente (404 Not Found)
+GET {{host}}/api/livros/9999
+
+### Criar livro (201 Created)
+POST {{host}}/api/livros
+Content-Type: application/json
+
+{
+  "titulo": "Dom Casmurro",
+  "anoPublicacao": 1899,
+  "preco": 39.90,
+  "autorId": 1
+}
+
+### Atualizar livro (200 OK)
+PUT {{host}}/api/livros/1
+Content-Type: application/json
+
+{
+  "titulo": "Dom Casmurro (Edição Comentada)",
+  "anoPublicacao": 1899,
+  "preco": 54.90,
+  "autorId": 1
+}
+
+### Regra de negócio violada: preço negativo (400 Bad Request)
+POST {{host}}/api/livros
+Content-Type: application/json
+
+{
+  "titulo": "Livro Inválido",
+  "anoPublicacao": 2020,
+  "preco": -10,
+  "autorId": 1
+}
+
+### Regra de negócio violada: ano de publicação no futuro (400 Bad Request)
+POST {{host}}/api/livros
+Content-Type: application/json
+
+{
+  "titulo": "Livro do Futuro",
+  "anoPublicacao": 2999,
+  "preco": 10,
+  "autorId": 1
+}
+
+### Regra de negócio violada: excluir autor com livros (400 Bad Request)
+DELETE {{host}}/api/autores/1
+
+### Remover livro (204 No Content)
+DELETE {{host}}/api/livros/1

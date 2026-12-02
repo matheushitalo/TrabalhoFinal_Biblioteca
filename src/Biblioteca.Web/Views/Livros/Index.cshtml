@@ -1,0 +1,44 @@
+@model IEnumerable<Livro>
+@{
+    ViewData["Title"] = "Livros";
+    var ptBr = CultureInfo.GetCultureInfo("pt-BR");
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Livros</h1>
+    <a asp-action="Create" class="btn btn-primary">Novo livro</a>
+</div>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">Nenhum livro cadastrado.</p>
+}
+else
+{
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>Título</th>
+                <th>Autor</th>
+                <th>Ano</th>
+                <th class="text-end">Preço</th>
+                <th class="text-end">Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var livro in Model)
+            {
+                <tr>
+                    <td>@livro.Titulo</td>
+                    <td>@livro.Autor?.Nome</td>
+                    <td>@livro.AnoPublicacao</td>
+                    <td class="text-end">@livro.Preco.ToString("C", ptBr)</td>
+                    <td class="text-end">
+                        <a asp-action="Edit" asp-route-id="@livro.Id" class="btn btn-sm btn-outline-secondary">Editar</a>
+                        <a asp-action="Delete" asp-route-id="@livro.Id" class="btn btn-sm btn-outline-danger">Excluir</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

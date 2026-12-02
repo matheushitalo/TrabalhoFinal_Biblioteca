@@ -1,0 +1,38 @@
+@{
+    ViewData["Title"] = "Início";
+}
+
+<div class="mb-4">
+    <h1 class="h3">Sistema de Biblioteca</h1>
+    <p class="text-muted">Cadastro de autores e livros — relacionamento 1:N (um autor possui vários livros).</p>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h6 text-muted">Autores</h2>
+                <p class="display-6 mb-3">@ViewBag.TotalAutores</p>
+                <a asp-controller="Autores" asp-action="Index" class="btn btn-outline-primary btn-sm">Gerenciar autores</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h6 text-muted">Livros</h2>
+                <p class="display-6 mb-3">@ViewBag.TotalLivros</p>
+                <a asp-controller="Livros" asp-action="Index" class="btn btn-outline-primary btn-sm">Gerenciar livros</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h6 text-muted">API REST</h2>
+                <p class="mb-3"><code>/api/livros</code><br /><code>/api/autores</code></p>
+                <a href="/swagger" class="btn btn-outline-secondary btn-sm">Abrir Swagger</a>
+            </div>
+        </div>
+    </div>
+</div>
