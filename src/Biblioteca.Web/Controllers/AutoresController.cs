@@ -5,9 +5,6 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Biblioteca.Web.Controllers;
 
-/// <summary>
-/// CRUD MVC (Razor) da entidade pai: Autor.
-/// </summary>
 public class AutoresController : Controller
 {
     private readonly IAutorService _autorService;
@@ -17,20 +14,17 @@ public class AutoresController : Controller
         _autorService = autorService;
     }
 
-    // GET: /Autores
     public async Task<IActionResult> Index()
     {
         var autores = await _autorService.ListarAsync();
         return View(autores);
     }
 
-    // GET: /Autores/Create
     public IActionResult Create()
     {
         return View(new AutorFormViewModel());
     }
 
-    // POST: /Autores/Create
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(AutorFormViewModel viewModel)
@@ -51,7 +45,6 @@ public class AutoresController : Controller
         }
     }
 
-    // GET: /Autores/Edit/5
     public async Task<IActionResult> Edit(int id)
     {
         try
@@ -65,7 +58,6 @@ public class AutoresController : Controller
         }
     }
 
-    // POST: /Autores/Edit/5
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int id, AutorFormViewModel viewModel)
@@ -93,7 +85,6 @@ public class AutoresController : Controller
         }
     }
 
-    // GET: /Autores/Delete/5
     public async Task<IActionResult> Delete(int id)
     {
         try
@@ -107,7 +98,6 @@ public class AutoresController : Controller
         }
     }
 
-    // POST: /Autores/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)
@@ -123,7 +113,6 @@ public class AutoresController : Controller
         }
         catch (RegraNegocioException ex)
         {
-            // Regra: autor com livros vinculados não pode ser excluído
             TempData["Erro"] = ex.Message;
         }
 

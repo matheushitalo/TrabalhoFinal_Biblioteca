@@ -13,7 +13,6 @@ public class LivroRepository : Repository<Livro>, ILivroRepository
 
     public override async Task<IEnumerable<Livro>> ListarAsync()
     {
-        // .Include() traz o Autor para exibir o nome da entidade pai na listagem
         return await DbSet
             .AsNoTracking()
             .Include(l => l.Autor)

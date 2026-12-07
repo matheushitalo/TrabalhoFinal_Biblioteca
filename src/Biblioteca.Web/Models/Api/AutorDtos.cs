@@ -3,7 +3,6 @@ using Biblioteca.Domain.Entities;
 
 namespace Biblioteca.Web.Models.Api;
 
-/// <summary>Payload de entrada (POST/PUT) para Autor.</summary>
 public class AutorRequest
 {
     [Required(ErrorMessage = "O nome é obrigatório.")]
@@ -14,7 +13,6 @@ public class AutorRequest
     [StringLength(80, ErrorMessage = "A nacionalidade pode ter no máximo 80 caracteres.")]
     public string Nacionalidade { get; set; } = string.Empty;
 
-    /// <summary>Formato: yyyy-MM-dd</summary>
     public DateOnly DataNascimento { get; set; }
 
     public Autor ParaEntidade() => new()
@@ -25,7 +23,6 @@ public class AutorRequest
     };
 }
 
-/// <summary>Representação de saída (JSON) de um Autor.</summary>
 public record AutorResponse(int Id, string Nome, string Nacionalidade, DateOnly DataNascimento)
 {
     public static AutorResponse DeEntidade(Autor autor) => new(
@@ -35,5 +32,4 @@ public record AutorResponse(int Id, string Nome, string Nacionalidade, DateOnly 
         DateOnly.FromDateTime(autor.DataNascimento));
 }
 
-/// <summary>Corpo padrão de erro devolvido pela API.</summary>
 public record ErroResponse(string Erro);

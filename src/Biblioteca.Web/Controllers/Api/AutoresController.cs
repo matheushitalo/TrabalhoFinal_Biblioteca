@@ -5,9 +5,6 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Biblioteca.Web.Controllers.Api;
 
-/// <summary>
-/// API REST da entidade pai (Autor) — opcional no enunciado. Rota base: api/autores
-/// </summary>
 [ApiController]
 [Route("api/[controller]")]
 [Produces("application/json")]
@@ -99,7 +96,6 @@ public class AutoresController : ControllerBase
         }
         catch (RegraNegocioException ex)
         {
-            // Regra: não excluir autor com livros vinculados
             return BadRequest(new ErroResponse(ex.Message));
         }
     }

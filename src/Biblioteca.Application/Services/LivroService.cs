@@ -7,7 +7,6 @@ namespace Biblioteca.Application.Services;
 
 public class LivroService : ILivroService
 {
-    /// <summary>Ano aproximado da prensa de Gutenberg — limite inferior aceito.</summary>
     public const int AnoMinimoPublicacao = 1450;
 
     private readonly ILivroRepository _livroRepository;
@@ -44,7 +43,6 @@ public class LivroService : ILivroService
 
         await _livroRepository.AdicionarAsync(novo);
 
-        // Recarrega com o Autor incluído para devolver o nome da entidade pai
         return await ObterPorIdAsync(novo.Id);
     }
 
@@ -75,21 +73,17 @@ public class LivroService : ILivroService
         if (string.IsNullOrWhiteSpace(livro.Titulo))
             throw new RegraNegocioException("O título do livro é obrigatório.");
 
-        // REGRA DE NEGÓCIO 3: o preço não pode ser negativo.
         if (livro.Preco < 0)
             throw new RegraNegocioException("O preço do livro não pode ser negativo.");
 
-        // REGRA DE NEGÓCIO 4: o ano de publicação deve estar entre 1450 e o ano atual (sem data futura).
         var anoAtual = DateTime.Today.Year;
         if (livro.AnoPublicacao < AnoMinimoPublicacao || livro.AnoPublicacao > anoAtual)
             throw new RegraNegocioException(
                 $"O ano de publicação deve estar entre {AnoMinimoPublicacao} e {anoAtual}.");
 
-        // REGRA DE NEGÓCIO 5: o autor informado precisa existir.
         if (!await _autorRepository.ExisteAsync(livro.AutorId))
             throw new RegraNegocioException($"O autor de Id {livro.AutorId} não existe.");
 
-        // REGRA DE NEGÓCIO 6: o mesmo autor não pode ter dois livros com o mesmo título.
         if (await _livroRepository.ExisteTituloParaAutorAsync(livro.Titulo, livro.AutorId, ignorarLivroId))
             throw new RegraNegocioException("Este autor já possui um livro cadastrado com esse título.");
     }

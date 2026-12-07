@@ -5,9 +5,6 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Biblioteca.Web.Controllers.Api;
 
-/// <summary>
-/// API REST da entidade filha (Livro). Rota base: api/livros
-/// </summary>
 [ApiController]
 [Route("api/[controller]")]
 [Produces("application/json")]
@@ -20,7 +17,6 @@ public class LivrosController : ControllerBase
         _livroService = livroService;
     }
 
-    /// <summary>GET /api/livros — lista todos os livros.</summary>
     [HttpGet]
     [ProducesResponseType(typeof(IEnumerable<LivroResponse>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IEnumerable<LivroResponse>>> Listar()
@@ -29,7 +25,6 @@ public class LivrosController : ControllerBase
         return Ok(livros.Select(LivroResponse.DeEntidade));
     }
 
-    /// <summary>GET /api/livros/{id} — busca um livro pelo Id.</summary>
     [HttpGet("{id:int}")]
     [ProducesResponseType(typeof(LivroResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ErroResponse), StatusCodes.Status404NotFound)]
@@ -46,7 +41,6 @@ public class LivrosController : ControllerBase
         }
     }
 
-    /// <summary>POST /api/livros — cria um livro (201 Created).</summary>
     [HttpPost]
     [ProducesResponseType(typeof(LivroResponse), StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ErroResponse), StatusCodes.Status400BadRequest)]
@@ -64,7 +58,6 @@ public class LivrosController : ControllerBase
         }
     }
 
-    /// <summary>PUT /api/livros/{id} — atualiza um livro existente.</summary>
     [HttpPut("{id:int}")]
     [ProducesResponseType(typeof(LivroResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ErroResponse), StatusCodes.Status400BadRequest)]
@@ -86,7 +79,6 @@ public class LivrosController : ControllerBase
         }
     }
 
-    /// <summary>DELETE /api/livros/{id} — remove um livro (204 No Content).</summary>
     [HttpDelete("{id:int}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(typeof(ErroResponse), StatusCodes.Status404NotFound)]

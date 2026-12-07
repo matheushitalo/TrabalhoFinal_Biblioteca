@@ -4,9 +4,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Biblioteca.Infrastructure.Repositories;
 
-/// <summary>
-/// Implementação genérica do Repository Pattern com EF Core.
-/// </summary>
 public class Repository<T> : IRepository<T> where T : class
 {
     protected readonly BibliotecaDbContext Context;
@@ -36,7 +33,6 @@ public class Repository<T> : IRepository<T> where T : class
 
     public virtual async Task AtualizarAsync(T entidade)
     {
-        // Se a entidade já está sendo rastreada, basta salvar as alterações
         if (Context.Entry(entidade).State == EntityState.Detached)
         {
             DbSet.Update(entidade);

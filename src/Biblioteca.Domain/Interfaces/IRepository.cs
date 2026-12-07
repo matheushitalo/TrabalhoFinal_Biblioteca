@@ -1,8 +1,5 @@
 namespace Biblioteca.Domain.Interfaces;
 
-/// <summary>
-/// Contrato genérico do Repository Pattern.
-/// </summary>
 public interface IRepository<T> where T : class
 {
     Task<IEnumerable<T>> ListarAsync();

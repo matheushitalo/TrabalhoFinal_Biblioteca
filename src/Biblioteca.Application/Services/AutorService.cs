@@ -58,7 +58,6 @@ public class AutorService : IAutorService
     {
         var autor = await ObterPorIdAsync(id);
 
-        // REGRA DE NEGÓCIO 1: não é permitido excluir um autor que possua livros vinculados.
         if (await _autorRepository.PossuiLivrosAsync(id))
         {
             throw new RegraNegocioException(
@@ -77,7 +76,6 @@ public class AutorService : IAutorService
         if (string.IsNullOrWhiteSpace(autor.Nacionalidade))
             throw new RegraNegocioException("A nacionalidade do autor é obrigatória.");
 
-        // REGRA DE NEGÓCIO 2: a data de nascimento não pode ser futura.
         if (autor.DataNascimento.Date > DateTime.Today)
             throw new RegraNegocioException("A data de nascimento não pode ser uma data futura.");
 

@@ -3,7 +3,6 @@ using Biblioteca.Domain.Entities;
 
 namespace Biblioteca.Web.Models.Api;
 
-/// <summary>Payload de entrada (POST/PUT) para Livro.</summary>
 public class LivroRequest
 {
     [Required(ErrorMessage = "O título é obrigatório.")]
@@ -25,7 +24,6 @@ public class LivroRequest
     };
 }
 
-/// <summary>Representação de saída (JSON) de um Livro.</summary>
 public record LivroResponse(
     int Id,
     string Titulo,

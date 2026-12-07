@@ -6,9 +6,6 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace Biblioteca.Web.Controllers;
 
-/// <summary>
-/// CRUD MVC (Razor) da entidade filha: Livro.
-/// </summary>
 public class LivrosController : Controller
 {
     private readonly ILivroService _livroService;
@@ -20,22 +17,18 @@ public class LivrosController : Controller
         _autorService = autorService;
     }
 
-    // GET: /Livros
     public async Task<IActionResult> Index()
     {
-        // O repositório usa .Include(l => l.Autor) para exibir o nome do autor
         var livros = await _livroService.ListarAsync();
         return View(livros);
     }
 
-    // GET: /Livros/Create
     public async Task<IActionResult> Create()
     {
         await CarregarAutoresAsync();
         return View(new LivroFormViewModel { AnoPublicacao = DateTime.Today.Year });
     }
 
-    // POST: /Livros/Create
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(LivroFormViewModel viewModel)
@@ -58,7 +51,6 @@ public class LivrosController : Controller
         return View(viewModel);
     }
 
-    // GET: /Livros/Edit/5
     public async Task<IActionResult> Edit(int id)
     {
         try
@@ -73,7 +65,6 @@ public class LivrosController : Controller
         }
     }
 
-    // POST: /Livros/Edit/5
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int id, LivroFormViewModel viewModel)
@@ -103,7 +94,6 @@ public class LivrosController : Controller
         return View(viewModel);
     }
 
-    // GET: /Livros/Delete/5
     public async Task<IActionResult> Delete(int id)
     {
         try
@@ -117,7 +107,6 @@ public class LivrosController : Controller
         }
     }
 
-    // POST: /Livros/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)
@@ -134,7 +123,6 @@ public class LivrosController : Controller
         }
     }
 
-    /// <summary>Preenche o SelectList usado no &lt;select&gt; de autores.</summary>
     private async Task CarregarAutoresAsync(int? autorSelecionadoId = null)
     {
         var autores = await _autorService.ListarAsync();

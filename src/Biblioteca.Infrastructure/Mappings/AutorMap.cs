@@ -23,7 +23,6 @@ public class AutorMap : IEntityTypeConfiguration<Autor>
         builder.Property(a => a.DataNascimento)
             .HasColumnType("date");
 
-        // Relacionamento 1:N — Autor (1) -> Livros (N)
         builder.HasMany(a => a.Livros)
             .WithOne(l => l.Autor)
             .HasForeignKey(l => l.AutorId)

@@ -15,7 +15,6 @@ public class BibliotecaDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        // Aplica todos os IEntityTypeConfiguration da pasta Mappings
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(BibliotecaDbContext).Assembly);
         base.OnModelCreating(modelBuilder);
     }
