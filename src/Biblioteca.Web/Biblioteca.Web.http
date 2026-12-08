@@ -1,8 +1,8 @@
 @host = http://localhost:5080
 
-### ===================== AUTORES (entidade pai) =====================
+### Autores
 
-### Cadastrar autor (crie ao menos um antes de cadastrar livros)
+### Cadastrar autor
 POST {{host}}/api/autores
 Content-Type: application/json
 
@@ -15,18 +15,18 @@ Content-Type: application/json
 ### Listar autores
 GET {{host}}/api/autores
 
-### ===================== LIVROS (entidade filha) =====================
+### Livros
 
-### Listar todos os livros (200 OK)
+### Listar livros
 GET {{host}}/api/livros
 
-### Buscar livro por Id (200 OK / 404 Not Found)
+### Buscar livro
 GET {{host}}/api/livros/1
 
-### Buscar livro inexistente (404 Not Found)
+### Buscar livro inexistente
 GET {{host}}/api/livros/9999
 
-### Criar livro (201 Created)
+### Criar livro
 POST {{host}}/api/livros
 Content-Type: application/json
 
@@ -37,7 +37,7 @@ Content-Type: application/json
   "autorId": 1
 }
 
-### Atualizar livro (200 OK)
+### Atualizar livro
 PUT {{host}}/api/livros/1
 Content-Type: application/json
 
@@ -48,7 +48,7 @@ Content-Type: application/json
   "autorId": 1
 }
 
-### Regra de negócio violada: preço negativo (400 Bad Request)
+### Erro: preço negativo
 POST {{host}}/api/livros
 Content-Type: application/json
 
@@ -59,7 +59,7 @@ Content-Type: application/json
   "autorId": 1
 }
 
-### Regra de negócio violada: ano de publicação no futuro (400 Bad Request)
+### Erro: ano no futuro
 POST {{host}}/api/livros
 Content-Type: application/json
 
@@ -70,8 +70,8 @@ Content-Type: application/json
   "autorId": 1
 }
 
-### Regra de negócio violada: excluir autor com livros (400 Bad Request)
+### Erro: excluir autor com livros
 DELETE {{host}}/api/autores/1
 
-### Remover livro (204 No Content)
+### Remover livro
 DELETE {{host}}/api/livros/1

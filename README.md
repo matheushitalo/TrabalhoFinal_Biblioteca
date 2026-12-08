@@ -1,6 +1,6 @@
 # Biblioteca
 
-**Integrante(s):** _[Nome Completo do Aluno 1]_, _[Nome Completo do Aluno 2]_
+**Integrante(s):** _Matheus Hitalo Braz Rodrigues_, _Kaua Diego Santana Correa_
 **Domínio:** Biblioteca — Autor (1) → Livro (N)
 
 ## Sobre o projeto
